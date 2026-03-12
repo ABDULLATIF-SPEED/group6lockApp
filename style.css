@@ -1,0 +1,235 @@
+:root {
+  --bg-color: #f4f6fb;
+  --text-color: #1f2937;
+  --accent-color: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+  --card-bg: #ffffff;
+  --border-color: rgba(148, 163, 184, 0.4);
+  --shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg-color: #0f172a;
+  --text-color: #e2e8f0;
+  --accent-color: #8b5cf6;
+  --accent-soft: rgba(139, 92, 246, 0.2);
+  --card-bg: #111827;
+  --border-color: rgba(71, 85, 105, 0.6);
+  --shadow: 0 22px 55px rgba(15, 23, 42, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, rgba(79, 70, 229, 0.15), transparent 45%), var(--bg-color);
+  color: var(--text-color);
+  padding: 2.5rem 1.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+  width: min(100%, 560px);
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.6rem, 4vw, 3.5rem);
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0.5rem 0 0;
+  font-size: 1.05rem;
+  color: rgba(71, 85, 105, 0.9);
+}
+
+[data-theme="dark"] .subtitle {
+  color: rgba(226, 232, 240, 0.7);
+}
+
+.panel {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+}
+
+.field {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+label span {
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.2rem;
+}
+
+.option {
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.65);
+  font-weight: 500;
+}
+
+[data-theme="dark"] .option {
+  background: rgba(15, 23, 42, 0.65);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent-color);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-color);
+}
+
+.output {
+  background: #e2e8f0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  word-break: break-all;
+  color: #0f172a;
+  border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .output {
+  background: #1f2937;
+  color: #fff;
+}
+
+.actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+button {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+}
+
+.primary {
+  background-color: var(--accent-color);
+  color: #fff;
+}
+
+.secondary {
+  background-color: rgba(79, 70, 229, 0.12);
+  color: var(--accent-color);
+}
+
+.ghost {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+.saved-passwords {
+  margin-top: 2rem;
+}
+
+.saved-passwords h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.2rem;
+}
+
+.saved-passwords ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.saved-passwords li {
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.15);
+  border: 1px solid var(--border-color);
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+}
+
+.theme-toggle-icon {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  color: var(--accent-color);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+@media screen and (max-width: 600px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    font-size: 0.95rem;
+    padding: 0.65rem;
+  }
+
+  .theme-toggle-icon {
+    font-size: 1.2rem;
+  }
+}

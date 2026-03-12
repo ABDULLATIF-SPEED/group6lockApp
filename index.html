@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LockForge</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.svg" sizes="192x192" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button class="theme-toggle-icon" onclick="toggleTheme()" aria-label="Toggle theme">
+    <span id="themeIcon">🌙</span>
+  </button>
+  <main class="container">
+    <header class="app-header">
+      <div class="title">LockForge</div>
+      <p class="subtitle">Generate strong passwords in seconds.</p>
+    </header>
+
+    <section class="panel">
+      <div class="field">
+        <label for="lengthRange">Password Length <span id="lengthValue">12</span></label>
+        <input type="range" min="6" max="32" value="12" id="lengthRange" />
+      </div>
+
+      <div class="options">
+        <label class="option"><input type="checkbox" id="includeUpper" checked /> Uppercase</label>
+        <label class="option"><input type="checkbox" id="includeLower" checked /> Lowercase</label>
+        <label class="option"><input type="checkbox" id="includeNumbers" checked /> Numbers</label>
+        <label class="option"><input type="checkbox" id="includeSymbols" /> Symbols</label>
+      </div>
+
+      <div class="output" id="passwordOutput">YourPassword123</div>
+
+      <div class="actions">
+        <button class="primary" onclick="generatePassword()">Generate Password</button>
+        <button class="secondary" onclick="savePassword()">Save Password</button>
+        <button class="ghost" onclick="downloadPasswords()">Download Passwords</button>
+      </div>
+    </section>
+
+    <section class="saved-passwords">
+      <h3>Saved Passwords</h3>
+      <ul id="savedList"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
